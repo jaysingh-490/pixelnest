@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PixelNest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="prog"></div>
+<header>
+  <b class="logo"><span class="px"><i></i><i></i><i></i><i></i></span><span class="grad">PixelNest</span></b>
+  <nav><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#quiz">Quiz</a><a href="#contact">Contact</a><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌓</button><button class="icon-btn" id="signBtn">Sign in</button><span id="userBox"><span id="userName"></span> <button class="icon-btn" id="outBtn" style="margin-left:6px">Sign out</button></span></nav>
+</header>
+
+<section class="hero">
+  <h1><span class="wave">👋</span> Hi, I’m <span class="grad">Jaysingh</span><br><span class="role">I’m a <span id="typed"></span><span class="caret"></span></span></h1>
+  <p>This is my first website, built with HTML, CSS and JavaScript.</p>
+  <button id="greetBtn">Click me</button>
+  <p id="msg"></p>
+</section>
+
+<h2 id="skills">My Skills</h2>
+<section class="grid">
+  <div class="card"><h3>HTML <span class="lvl">90%</span></h3><p>Building the structure of a page.</p><div class="bar"><i style="width:90%"></i></div></div>
+  <div class="card"><h3>CSS <span class="lvl">80%</span></h3><p>Colors, layout and design.</p><div class="bar"><i style="width:80%"></i></div></div>
+  <div class="card"><h3>JavaScript <span class="lvl">70%</span></h3><p>Making buttons and forms work.</p><div class="bar"><i style="width:70%"></i></div></div>
+  <div class="card"><h3>React <span class="lvl">50%</span></h3><p>Building larger apps with components.</p><div class="bar"><i style="width:50%"></i></div></div>
+  <div class="card"><h3>Python <span class="lvl">65%</span></h3><p>Scripts and automation.</p><div class="bar"><i style="width:65%"></i></div></div>
+  <div class="card"><h3>Git &amp; GitHub <span class="lvl">60%</span></h3><p>Saving and sharing code.</p><div class="bar"><i style="width:60%"></i></div></div>
+  <div class="card"><h3>Responsive Design <span class="lvl">85%</span></h3><p>Looking good on both phone and laptop.</p><div class="bar"><i style="width:85%"></i></div></div>
+  <div class="card"><h3>Figma <span class="lvl">45%</span></h3><p>Designing first on paper or in Figma.</p><div class="bar"><i style="width:45%"></i></div></div>
+</section>
+
+<section class="stats">
+  <div><b class="count" data-to="12">0</b>Projects</div>
+  <div><b class="count" data-to="5">0</b>Certificates</div>
+  <div><b class="count" data-to="300">0</b>Coding hours</div>
+</section>
+
+<h2 id="projects">Projects</h2>
+<div class="filters">
+  <button class="on" data-f="all">All</button>
+  <button data-f="web">Web</button>
+  <button data-f="game">Game</button>
+</div>
+<section class="grid">
+  <div class="card proj" data-t="web"><h3>Todo App</h3><p>Add and delete tasks.</p></div>
+  <div class="card proj" data-t="web"><h3>Weather Page</h3><p>Check a city's weather.</p></div>
+  <div class="card proj" data-t="game"><h3>Number Guess</h3><p>A number guessing game.</p></div>
+  <div class="card proj" data-t="game"><h3>Tic Tac Toe</h3><p>A two-player game.</p></div>
+</section>
+
+<h2 id="quiz">Web Quiz</h2>
+<section class="qz" id="quizBox"></section>
+
+<h2>FAQ</h2>
+<details><summary>How long does it take to learn web development?</summary><p>You can learn the basics of HTML, CSS and JavaScript in 2 to 3 months with 1 hour of daily practice.</p></details>
+<details><summary>Can I host a website for free?</summary><p>Yes, Netlify Drop and GitHub Pages are free.</p></details>
+<details><summary>Which editor should I use?</summary><p>VS Code is the best choice for beginners.</p></details>
+
+<h2 id="contact">Contact</h2>
+<form id="contactForm">
+  <input id="name" placeholder="Your name" required>
+  <textarea id="text" rows="4" placeholder="Write a message" required></textarea>
+  <button type="submit">Send</button>
+  <p id="formMsg"></p>
+</form>
+
+<section class="cta">
+  <h2>Let’s build something great together</h2>
+  <p>Have an idea for a website or an app? Send me a message and let’s turn it into reality.</p>
+  <a class="btn" href="#contact">Say hello</a>
+</section>
+
+<footer>© 2026 PixelNest</footer>
+
+<dialog id="authDlg">
+  <form id="authForm">
+    <h3 id="authTitle">Sign in</h3>
+    <input id="aName" placeholder="Your name" style="display:none">
+    <input id="aEmail" type="email" placeholder="Email" required>
+    <input id="aPass" type="password" placeholder="Password (at least 6 characters)" required>
+    <p class="err" id="authErr"></p>
+    <button type="submit" id="authSubmit">Sign in</button>
+    <button type="button" class="opt" id="authGoogle" style="text-align:center;margin-top:0">Continue with Google</button>
+    <button type="button" class="link" id="authSwitch">Create a new account</button>
+    <button type="button" class="link" id="authForgot">Forgot password?</button>
+    <button type="button" class="link" id="authClose">Close</button>
+    <small style="color:var(--muted)">Secure sign-in powered by Firebase.</small>
+  </form>
+</dialog>
+<dialog id="skillDlg"><div id="skillBody"></div></dialog>
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile,
+  signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// STEP A: paste your config from the Firebase console here
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+const configured = !firebaseConfig.apiKey.startsWith('YOUR_');
+const auth = getAuth(initializeApp(firebaseConfig));
+
+function msg(code){
+  const m = {
+    'auth/invalid-email': 'The email is not valid.',
+    'auth/missing-password': 'Enter a password.',
+    'auth/weak-password': 'Use a password of at least 6 characters.',
+    'auth/email-already-in-use': 'This email is already registered.',
+    'auth/invalid-credential': 'Wrong email or password.',
+    'auth/user-not-found': 'No account found for this email.',
+    'auth/too-many-requests': 'Too many attempts, please try again later.',
+    'auth/popup-closed-by-user': 'The Google window was closed.',
+    'auth/unauthorized-domain': 'Add this website domain in Firebase, Authentication, Settings, Authorized domains.',
+    'auth/operation-not-allowed': 'Turn this sign-in method ON in the Firebase console.'
+  };
+  return m[code] || 'Something went wrong: ' + code;
+}
+
+window.authBackend = {
+  configured, msg,
+  signIn: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
+  signUp: async (email, pass, name) => {
+    const c = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(c.user, { displayName: name });
+    showUser(auth.currentUser);
+  },
+  reset: (email) => sendPasswordResetEmail(auth, email),
+  google: () => signInWithPopup(auth, new GoogleAuthProvider()),
+  out: () => signOut(auth)
+};
+onAuthStateChanged(auth, (u) => showUser(u));
+</script>
+</body>
+</html>
